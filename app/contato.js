@@ -1,9 +1,7 @@
-import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from "react-native";
-import { useRouter } from "expo-router";
+import { View, Text, StyleSheet, ScrollView, Button } from "react-native";
+import { Link } from "expo-router";
 
 export default function Contato() {
-    const router = useRouter();
-
     return (
         <View style={styles.container}>
             <ScrollView contentContainerStyle={styles.scrollContent}>
@@ -11,32 +9,9 @@ export default function Contato() {
                     <Text style={styles.titulo}>📞 Fale Conosco</Text>
                     <Text style={styles.subtitulo}>Entre em contato conosco</Text>
                 </View>
-
-                <View style={styles.card}>
-                    <Text style={styles.sectionTitle}>📧 Email</Text>
-                    <Text style={styles.texto}>contato@meuapp.com</Text>
-                </View>
-
-                <View style={styles.card}>
-                    <Text style={styles.sectionTitle}>📱 Telefone</Text>
-                    <Text style={styles.texto}>(11) 99999-9999</Text>
-                </View>
-
-                <View style={styles.card}>
-                    <Text style={styles.sectionTitle}>📍 Endereço</Text>
-                    <Text style={styles.texto}>
-                        Rua da Inovação, 123{'\n'}
-                        Centro - São Paulo/SP{'\n'}
-                        CEP: 01000-000
-                    </Text>
-                </View>
-
-                <TouchableOpacity 
-                    style={styles.button}
-                    onPress={() => router.back()}
-                >
-                    <Text style={styles.buttonText}>⬅️ Voltar</Text>
-                </TouchableOpacity>
+                <Link href="/sobre" asChild>
+                    <Button title="🏠 Voltar para Home" style={styles.button} />
+                </Link>
             </ScrollView>
         </View>
     );
@@ -71,28 +46,6 @@ const styles = StyleSheet.create({
         color: "#e8e8e8",
         textAlign: "center",
         opacity: 0.9,
-    },
-    card: {
-        backgroundColor: "rgba(255,255,255,0.95)",
-        borderRadius: 15,
-        padding: 20,
-        marginBottom: 20,
-        elevation: 3,
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.1,
-        shadowRadius: 3.84,
-    },
-    sectionTitle: {
-        fontSize: 20,
-        fontWeight: "bold",
-        color: "#667eea",
-        marginBottom: 12,
-    },
-    texto: {
-        fontSize: 16,
-        color: "#333",
-        lineHeight: 24,
     },
     button: {
         backgroundColor: "#fff",

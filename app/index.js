@@ -1,26 +1,16 @@
-import {View, Text, StyleSheet, TouchableOpacity} from "react-native"
-import {useRouter} from "expo-router"
+import {View, Text, StyleSheet, Button} from "react-native"
+import {Link} from "expo-router"
 
 export default function Home() {
-    const router = useRouter();
-
     return (
         <View style={styles.container}>
             <View style={styles.content}>
                 <Text style={styles.titulo}>Bem-vindo ao App!</Text>
                 <Text style={styles.subtitulo}>Explore as funcionalidades</Text>
                 
-                <TouchableOpacity 
-                    style={styles.button}
-                    onPress={() => router.push("/sobre")}
-                >
-                    <Text style={styles.buttonText}>📖 Sobre Nós</Text>
-                </TouchableOpacity>
-                
-                <View style={styles.decoracao}>
-                    <View style={styles.circulo1} />
-                    <View style={styles.circulo2} />
-                </View>
+                <Link href="/sobre" asChild>
+                    <Button title="📖 Sobre" />
+                </Link>
             </View>
         </View>
     );
@@ -29,7 +19,6 @@ export default function Home() {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
         backgroundColor: "#667eea",
     },
     content: {
@@ -73,30 +62,4 @@ const styles = StyleSheet.create({
         fontSize: 18,
         fontWeight: "600",
     },
-    decoracao: {
-        position: "absolute",
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        zIndex: -1,
-    },
-    circulo1: {
-        position: "absolute",
-        width: 200,
-        height: 200,
-        borderRadius: 100,
-        backgroundColor: "rgba(255,255,255,0.1)",
-        top: -50,
-        right: -50,
-    },
-    circulo2: {
-        position: "absolute",
-        width: 150,
-        height: 150,
-        borderRadius: 75,
-        backgroundColor: "rgba(255,255,255,0.05)",
-        bottom: -30,
-        left: -30,
-    }
 })

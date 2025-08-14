@@ -1,9 +1,8 @@
-import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from "react-native";
-import { useRouter } from "expo-router";
+import { View, Text, StyleSheet, ScrollView, Button } from "react-native";
+import { Link } from "expo-router";
+
 
 export default function Sobre() {
-    const router = useRouter();
-
     return (
         <View style={styles.container}>
             <ScrollView contentContainerStyle={styles.scrollContent}>
@@ -11,57 +10,18 @@ export default function Sobre() {
                     <Text style={styles.titulo}>📱 Sobre Nós</Text>
                     <Text style={styles.subtitulo}>Conheça nossa história</Text>
                 </View>
-
-                <View style={styles.card}>
-                    <Text style={styles.sectionTitle}>🎯 Nossa Missão</Text>
-                    <Text style={styles.texto}>
-                        Desenvolver aplicativos móveis inovadores que conectam pessoas
-                        e facilitam o dia a dia dos nossos usuários.
-                    </Text>
-                </View>
-
-                <View style={styles.card}>
-                    <Text style={styles.sectionTitle}>🚀 Nossa Visão</Text>
-                    <Text style={styles.texto}>
-                        Ser referência em desenvolvimento mobile, criando experiências
-                        únicas e memoráveis para milhões de usuários.
-                    </Text>
-                </View>
-
-                <View style={styles.card}>
-                    <Text style={styles.sectionTitle}>💡 Nossos Valores</Text>
-                    <Text style={styles.valor}>• Inovação constante</Text>
-                    <Text style={styles.valor}>• Qualidade em primeiro lugar</Text>
-                    <Text style={styles.valor}>• Foco no usuário</Text>
-                    <Text style={styles.valor}>• Trabalho em equipe</Text>
-                </View>
-
-                <TouchableOpacity 
-                    style={[styles.button, {marginBottom: 10}]}
-                    onPress={() => router.back()}
-                >
-                    <Text style={styles.buttonText}>🏠 Voltar para Home</Text>
-                </TouchableOpacity>
                 
-                <TouchableOpacity 
-                    style={[styles.button, {marginBottom: 10}]}
-                    onPress={() => router.push("/contato")}
-                >
-                    <Text style={styles.buttonText}>📞 Fale Conosco</Text>
-                </TouchableOpacity>
+                <Link href="/" asChild>
+                    <Button title="🏠 Voltar para Home" style={styles.button} />
+                </Link>
                 
-                <TouchableOpacity 
-                    style={[styles.button, {marginBottom: 10}]}
-                    onPress={() => router.push("/produtos")}
-                >
-                    <Text style={styles.buttonText}>🛍️ Nossos Produtos</Text>
-                </TouchableOpacity>
-
-                <View style={styles.decoracao}>
-                    <View style={styles.circulo1} />
-                    <View style={styles.circulo2} />
-                    <View style={styles.circulo3} />
-                </View>
+                <Link href="/contato" asChild>
+                    <Button title="📞 Fale Conosco" style={styles.button} />
+                </Link>
+                
+                <Link href="/produtos" asChild>
+                    <Button title="🛍️ Nossos Produtos" style={styles.button} />
+                </Link>
             </ScrollView>
         </View>
     );
@@ -97,35 +57,6 @@ const styles = StyleSheet.create({
         textAlign: "center",
         opacity: 0.9,
     },
-    card: {
-        backgroundColor: "rgba(255,255,255,0.95)",
-        borderRadius: 15,
-        padding: 20,
-        marginBottom: 20,
-        elevation: 3,
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.1,
-        shadowRadius: 3.84,
-    },
-    sectionTitle: {
-        fontSize: 20,
-        fontWeight: "bold",
-        color: "#764ba2",
-        marginBottom: 12,
-    },
-    texto: {
-        fontSize: 16,
-        color: "#333",
-        lineHeight: 24,
-        textAlign: "justify",
-    },
-    valor: {
-        fontSize: 16,
-        color: "#555",
-        marginBottom: 8,
-        lineHeight: 22,
-    },
     button: {
         backgroundColor: "#fff",
         paddingVertical: 15,
@@ -145,39 +76,4 @@ const styles = StyleSheet.create({
         fontSize: 18,
         fontWeight: "600",
     },
-    decoracao: {
-        position: "absolute",
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        zIndex: -1,
-    },
-    circulo1: {
-        position: "absolute",
-        width: 120,
-        height: 120,
-        borderRadius: 60,
-        backgroundColor: "rgba(255,255,255,0.1)",
-        top: 50,
-        right: -30,
-    },
-    circulo2: {
-        position: "absolute",
-        width: 80,
-        height: 80,
-        borderRadius: 40,
-        backgroundColor: "rgba(255,255,255,0.08)",
-        bottom: 200,
-        left: -20,
-    },
-    circulo3: {
-        position: "absolute",
-        width: 100,
-        height: 100,
-        borderRadius: 50,
-        backgroundColor: "rgba(255,255,255,0.05)",
-        bottom: 50,
-        right: 20,
-    }
 });
